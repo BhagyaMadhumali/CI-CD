@@ -23,7 +23,7 @@ class ApiTest {
             .then()
                 .statusCode(200)
                 .body("data.id", equalTo(2))
-                .body("data.email", containsString("@reqres.in"));
+                .body("data.email", equalTo("janet.weaver@reqres.in"));
     }
 
     @Test
