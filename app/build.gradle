@@ -16,16 +16,22 @@ repositories {
 }
 
 dependencies {
-    // Use JUnit Jupiter for testing.
+    // Use JUnit Jupiter for testing
     testImplementation libs.junit.jupiter
-
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    testImplementation 'io.rest-assured:rest-assured:5.5.5'
+    // ✅ RestAssured (latest stable is 5.5.0)
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'io.rest-assured:json-path:5.5.0'
+    testImplementation 'io.rest-assured:json-schema-validator:5.5.0'
 
-    // This dependency is used by the application.
+    // ✅ Hamcrest matchers
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+
+    // Application dependency
     implementation libs.guava
 }
+
 
 // Apply a specific Java toolchain to ease working on different environments.
 java {
