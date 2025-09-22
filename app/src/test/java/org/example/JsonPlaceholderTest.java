@@ -18,7 +18,7 @@ class ApiTest {
     void getUser_shouldReturn200AndData() {
         given()
             .when()
-             .header("x-api-key", "reqres-free-v1")
+                .header("x-api-key", "reqres-free-v1")
                 .get("/api/users/2")
             .then()
                 .statusCode(200)
@@ -28,13 +28,35 @@ class ApiTest {
 
     @Test
     void getUser_notFoundShouldReturn404() {
-    given()
-        .header("x-api-key", "reqres-free-v1")
-    .when()
-        .get("/api/users/23")
-    .then()
-        .statusCode(404)
-        .body(anyOf(equalTo("{}"), is(emptyOrNullString())));
-}
+        given()
+            .header("x-api-key", "reqres-free-v1")
+        .when()
+            .get("/api/users/23")
+        .then()
+            .statusCode(404)
+            .body(anyOf(equalTo("{}"), is(emptyOrNullString())));
+    }
 
+    @Test
+    void createUser_shouldReturn201AndUserData() {
+        String requestBody = """
+            {
+                "name": "morpheus",
+                "job": "leader"
+            }
+            """;
+
+        given()
+            .header("x-api-key", "reqres-free-v1")
+            .contentType("application/json")
+            .body(requestBody)
+        .when()
+            .post("/api/users")
+        .then()
+            .statusCode(201)
+            .body("name", equalTo("morpheus"))
+            .body("job", equalTo("leader"))
+            .body("id", notNullValue())
+            .body("createdAt", notNullValue());
+    }
 }
